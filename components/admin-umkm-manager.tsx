@@ -44,7 +44,7 @@ export function AdminUmkmManager({ initialItems }: { initialItems: ManagedUmkm[]
   const openProfile = (item: ManagedUmkm) => {
     if (!item.isPublished) { edit(item); return; }
     const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-    const storeUrl = isLocal ? "https://localhost:3000" : process.env.NEXT_PUBLIC_STORE_URL || window.location.origin;
+    const storeUrl = isLocal ? window.location.origin : process.env.NEXT_PUBLIC_STORE_URL || window.location.origin;
     window.open(new URL(`/umkm/${encodeURIComponent(item.slug)}`, storeUrl).toString(), "_blank", "noopener,noreferrer");
   };
   const reset = () => { setEditingId(null); setOpen(false); setForm(blank); setMessage(""); };

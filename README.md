@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:3000`. Untuk production build:
+Buka `https://localhost:3000` untuk storefront dan `https://localhost:3000/admin` untuk panel admin (keduanya berjalan dalam satu aplikasi). Untuk production build:
 
 ```powershell
 npm run build

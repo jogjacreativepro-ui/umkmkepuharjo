@@ -1,7 +1,10 @@
-﻿require("dotenv").config({ override: true });
+try {
+  require("dotenv").config({ override: true });
+} catch {
+  // Environment variables are provided directly by the container runtime.
+}
 
 const { PrismaClient } = require("../generated/prisma");
-const { createClient } = require("@supabase/supabase-js");
 
 const demoEmail = "demo@kepuharjomarket.test";
 const prisma = new PrismaClient();
@@ -26,9 +29,17 @@ async function main() {
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
     if (!url || !key) throw new Error("Kredensial Supabase admin diperlukan untuk menghapus akun autentikasi dummy.");
 
-    const supabase = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
-    const { error } = await supabase.auth.admin.deleteUser(user.authId);
-    if (error) throw new Error(`Akun autentikasi dummy gagal dihapus: ${error.message}`);
+    const response = await fetch(`${url.replace(/\/$/, "")}/auth/v1/admin/users/${encodeURIComponent(user.authId)}`, {
+      method: "DELETE",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+      },
+    });
+    if (!response.ok && response.status !== 404) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(`Akun autentikasi dummy gagal dihapus: ${payload.msg || payload.message || `HTTP ${response.status}`}`);
+    }
   }
 
   await prisma.$transaction(async (tx) => {

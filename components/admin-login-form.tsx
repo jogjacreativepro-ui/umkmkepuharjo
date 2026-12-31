@@ -24,8 +24,7 @@ export function AdminLoginForm() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) return setMessage(result.error || "Login admin belum berhasil.");
 
-      const destination = window.location.pathname.startsWith("/admin/login") ? "/admin" : "/";
-      router.replace(destination);
+      router.replace("/admin");
     } catch {
       setMessage("Koneksi ke layanan autentikasi gagal. Periksa koneksi internet lalu coba lagi.");
     } finally {

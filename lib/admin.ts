@@ -18,6 +18,6 @@ export async function getAdminContext(): Promise<AdminContext | null> {
 
 export async function requireAdmin() {
   const context = await getAdminContext();
-  if (!context) redirect(process.env.ADMIN_LOGIN_URL || process.env.NEXT_PUBLIC_ADMIN_LOGIN_URL || "/admin/login");
+  if (!context) redirect("/admin/login");
   return context;
 }

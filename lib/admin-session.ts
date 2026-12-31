@@ -8,16 +8,14 @@ export const ADMIN_SESSION_COOKIE = "kepuharjo-admin-session";
 const SESSION_MAX_AGE = 60 * 60 * 12;
 
 function loadAdminEnvironment() {
-  const roots = [process.cwd(), path.resolve(process.cwd(), "..")];
-  for (const root of roots) {
-    for (const fileName of [".env", ".env.local", ".env.deploy"]) {
-      const filePath = path.join(root, fileName);
-      if (!fs.existsSync(filePath)) continue;
-      for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
-        const match = line.match(/^\s*(ADMIN_LOGIN_PASSWORD|ADMIN_PASSWORD|ADMIN_LOGIN_NAME)\s*=\s*(.*?)\s*$/);
-        if (!match || process.env[match[1]]) continue;
-        process.env[match[1]] = match[2].replace(/^(["'])(.*)\1$/, "$2");
-      }
+  const root = process.cwd();
+  for (const fileName of [".env", ".env.local", ".env.deploy"]) {
+    const filePath = path.join(root, fileName);
+    if (!fs.existsSync(filePath)) continue;
+    for (const line of fs.readFileSync(filePath, "utf8").split(/\r?\n/)) {
+      const match = line.match(/^\s*(ADMIN_LOGIN_PASSWORD|ADMIN_PASSWORD|ADMIN_LOGIN_NAME)\s*=\s*(.*?)\s*$/);
+      if (!match || process.env[match[1]]) continue;
+      process.env[match[1]] = match[2].replace(/^(["'])(.*)\1$/, "$2");
     }
   }
 }
