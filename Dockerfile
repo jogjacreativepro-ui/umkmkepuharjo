@@ -46,6 +46,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/generated/prisma ./generated/prisma
 COPY --from=builder /app/certificates ./certificates
 COPY --from=builder /app/prisma ./prisma
+RUN mkdir -p /app/node_modules/.bin \
+  && ln -s /opt/prisma-cli/node_modules/prisma/build/index.js /app/node_modules/.bin/prisma
 
 EXPOSE 3000
 
